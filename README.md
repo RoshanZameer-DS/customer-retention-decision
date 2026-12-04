@@ -51,7 +51,7 @@ python src/run_analysis.py
 
 Results land in `results/` (`results.json`, `decision.png`, `calibration.png`).
 
-A Kaggle notebook version, built from the same script by `kaggle/make_nb.py`, is here: https://www.kaggle.com/code/roshanrz/customer-retention-decision . Its numbers differ slightly from the tables above (library versions on Kaggle), for example calibrated boosting ROC AUC 0.845 there against 0.846 here; the conclusions are the same.
+A Kaggle notebook version, built from the same script by `kaggle/make_nb.py`, is here: https://www.kaggle.com/code/roshanrz/customer-retention-decision-who-is-worth-a-call . Its numbers differ slightly from the tables above (library versions on Kaggle), for example calibrated boosting ROC AUC 0.845 there against 0.846 here; the conclusions are the same.
 
 ## About this project
 
