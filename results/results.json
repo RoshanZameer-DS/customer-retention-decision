@@ -1,0 +1,120 @@
+{
+  "rows": 7043,
+  "blank_totalcharges_filled_zero": 11,
+  "assumptions": {
+    "margin": 0.5,
+    "horizon_months": 24,
+    "credit_months": 0.5,
+    "outreach_cost": 5.0,
+    "save_rate": 0.3
+  },
+  "metrics": {
+    "contract-only baseline": {
+      "roc_auc": 0.7328922982612779,
+      "roc_auc_spread": 0.001419553413397658,
+      "pr_auc": 0.41133662140475663,
+      "brier": 0.16224438656835102
+    },
+    "logistic regression": {
+      "roc_auc": 0.8447900696220949,
+      "roc_auc_spread": 0.0006010403069785104,
+      "pr_auc": 0.654741891957875,
+      "brier": 0.13566338842403206
+    },
+    "gradient boosting (calibrated)": {
+      "roc_auc": 0.8455900870501966,
+      "roc_auc_spread": 0.0005332230416142566,
+      "pr_auc": 0.6607478246815061,
+      "brier": 0.13475416916693966
+    },
+    "base_rate": 0.2653698707936959
+  },
+  "decision": {
+    "contact nobody": {
+      "net_mean": 0.0,
+      "net_spread": 0.0,
+      "contacted_share": 0.0
+    },
+    "contact everyone": {
+      "net_mean": 237597.75999999998,
+      "net_spread": 0.0,
+      "contacted_share": 1.0
+    },
+    "top 20% by churn risk": {
+      "net_mean": 208547.43333333332,
+      "net_spread": 958.4810697950913,
+      "contacted_share": 0.1999148090302428
+    },
+    "contact if expected value > 0": {
+      "net_mean": 301323.2933333333,
+      "net_spread": 1217.049808692705,
+      "contacted_share": 0.5173931563254295
+    }
+  },
+  "sensitivity": {
+    "0.05": {
+      "EV policy net": -43.069999999999986,
+      "contact everyone net": -179794.78999999998,
+      "contacted share": 0.0018458043447394576
+    },
+    "0.1": {
+      "EV policy net": 28787.545000000006,
+      "contact everyone net": -96316.27999999998,
+      "contacted share": 0.2105636802498935
+    },
+    "0.2": {
+      "EV policy net": 151633.89,
+      "contact everyone net": 70640.74000000002,
+      "contacted share": 0.4259548487860287
+    },
+    "0.3": {
+      "EV policy net": 300465.75,
+      "contact everyone net": 237597.75999999998,
+      "contacted share": 0.5212267499645038
+    },
+    "0.5": {
+      "EV policy net": 613649.2,
+      "contact everyone net": 571511.8,
+      "contacted share": 0.644327701263666
+    }
+  },
+  "breakeven_save_rate": 0.05,
+  "audit": {
+    "not senior": {
+      "n": 5901,
+      "churn_rate": 0.23606168446026096,
+      "mean_predicted": 0.2420414921975163,
+      "roc_auc": 0.848302626709412,
+      "share_contacted_by_EV_rule": 0.47619047619047616
+    },
+    "senior citizen": {
+      "n": 1142,
+      "churn_rate": 0.4168126094570928,
+      "mean_predicted": 0.38416540449908154,
+      "roc_auc": 0.8047385620915033,
+      "share_contacted_by_EV_rule": 0.7539404553415061
+    }
+  },
+  "experiment_design": {
+    "baseline_churn_in_targeted_group": 0.451424394422044,
+    "save_rate_0.1": 1886,
+    "save_rate_0.2": 464,
+    "save_rate_0.3": 202
+  },
+  "drivers": {
+    "lowers churn": {
+      "n__tenure": -1.37,
+      "c__Contract_Two year": -0.78,
+      "c__InternetService_DSL": -0.49,
+      "c__PaperlessBilling_No": -0.31,
+      "c__MultipleLines_No": -0.27
+    },
+    "raises churn": {
+      "c__OnlineSecurity_No": 0.15,
+      "c__PaymentMethod_Electronic check": 0.2,
+      "c__InternetService_Fiber optic": 0.42,
+      "c__Contract_Month-to-month": 0.59,
+      "n__TotalCharges": 0.64
+    }
+  }
+}
