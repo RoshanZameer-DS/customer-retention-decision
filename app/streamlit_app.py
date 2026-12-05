@@ -211,5 +211,5 @@ with t_about:
   Only a randomised test, sized in the A/B tab, can tell.
 - **Why customer IDs are missing:** the app ships six columns per customer, none of them an identifier.
 
-[Code]({REPO}) · [Kaggle notebook]({NOTEBOOK}) · Built by Roshan Zameer with AI tools (ChatGPT, Claude); numbers come from the repository.
+[Code]({REPO}) · [Kaggle notebook]({NOTEBOOK}) · Numbers come from the repository.
         """)
