@@ -112,7 +112,6 @@ md("""## Limits
 ## Credits
 
 Data: IBM Sample Datasets (telco customer churn), via the Hugging Face mirror `scikit-learn/churn-prediction`, CC-BY-4.0.
-Built with AI assistance (Claude); I review the code and own the decisions.
 Code: https://github.com/RoshanZameer-DS/customer-retention-decision
 """)
 
