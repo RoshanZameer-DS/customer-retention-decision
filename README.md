@@ -57,5 +57,4 @@ A Kaggle notebook version, built from the same script by `kaggle/make_nb.py`, is
 
 ## About this project
 
-Built with AI assistance (Claude); I review the code and own the decisions.
 Data: IBM Sample Datasets, via Hugging Face `scikit-learn/churn-prediction` (CC-BY-4.0).
