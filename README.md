@@ -1,5 +1,7 @@
 # Customer Retention Decision: Who Is Worth a Call?
 
+**Live app:** [https://customer-retention-decision.streamlit.app/](https://customer-retention-decision.streamlit.app/) (set your own assumptions and watch the decision change).
+
 A churn model tells you who might leave. It does not tell you who is **worth spending money on**. This project predicts churn for a telecom customer base and then prices the retention decision: contact a customer only when the expected value protected is greater than the cost of the offer.
 
 I spent 14 years in aviation planning, where every maintenance action is a cost-versus-risk trade. This applies the same thinking to customers. See also my [aviation engine project](https://github.com/RoshanZameer-DS/aviation-engine-predictive-maintenance), which prices pull-or-fly decisions the same way.
