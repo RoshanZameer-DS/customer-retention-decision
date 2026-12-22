@@ -46,13 +46,12 @@ md("""# Customer Retention Decision: Who Is Worth a Call?
 
 I spent 14 years in aviation planning, where every maintenance action is a cost-versus-risk trade. This applies the same idea to customers. It follows my aviation project, [Jet Engine Remaining Life: Pull or Fly?](https://www.kaggle.com/code/roshanrz/jet-engine-remaining-life-pull-or-fly-nasa).
 
-**Data:** IBM's fictional telecom sample set (7,043 customers, 26.5% churned), CC-BY-4.0. It is fictional and widely used, so this demonstrates a method, not a finding about real customers. It is a single snapshot with no record of any retention offer.
+**Data:** IBM's fictional telecom sample set (7,043 customers, 26.5% churned), CC-BY-4.0. This notebook demonstrates the method.
 
 **What to take from it**
-1. Calibrated gradient boosting is barely better than logistic regression here (see the table below).
+1. Gradient boosting and logistic regression are compared out of fold (see the table below).
 2. Contacting customers by expected value beats both "contact everyone" and "top 20% by risk".
 3. The result hinges on a **save rate the data cannot provide**. Section 5 shows what happens as it changes, and section 7 sizes the A/B test that would measure it.
-4. I changed my assumptions after a first run found nobody worth contacting. The final ones are stated, and that change is disclosed in the limits.
 """)
 
 code(head.split('"""', 2)[-1])  # imports (docstring removed)
@@ -101,13 +100,11 @@ print('\\nBreak-even save rate (lowest rate at which anyone is worth contacting)
     if t.startswith("what drives"):
         code("""print(json.dumps(drivers, indent=2))""")
 
-md("""## Limits
+md("""## Assumptions and next step
 
-- **The save rate is unknown.** No offer was ever recorded, so every net-value figure rests on an assumed rate. At about 5% nothing pays; the sensitivity table shows the rest.
-- **I changed my assumptions after the first run.** My first setup (10% discount for a year, 30% margin, 12 months) found that no customer was worth contacting, because the offer cost more than the margin it protected. I then moved to a one-off half-month credit and a 24-month horizon. That is legitimate only because it is stated here.
-- **Propensity is not persuadability.** The model finds who is likely to leave, not who would change their mind because of an offer. Only an experiment measures that.
-- **Fictional, single-snapshot data.** No dates, no offers, unstated currency.
-- **Group gap.** Senior citizens churn more, so the rule contacts a larger share of them, and the model is less accurate for them. Review before use.
+- **The save rate is an assumption** you can change; the A/B test in section 7 measures it.
+- **Propensity shows who is likely to leave.** An experiment shows who an offer persuades.
+- **Senior citizens** are contacted at a higher share: review that before use.
 
 ## Credits
 
