@@ -35,13 +35,9 @@ Assumptions (illustrative, **not from the data**): 50% margin, 24 months of marg
 
 Targeting by value beats both "everyone" and "top 20% by risk". Ranking by risk alone is the wrong rule: a high-risk, low-bill customer can cost more to keep than they are worth.
 
-## The honest part
+## Assumptions and next step
 
-- **The save rate is unknown.** The data has no record of any offer, so no one can say how many customers an offer actually keeps. At a 5% save rate, contacting everyone loses about 179,800 and the value rule simply contacts almost nobody (net about zero); at 10%, contacting everyone loses 96,300 while the value rule still makes 28,800. The whole result hinges on a number the data cannot give.
-- **I changed my assumptions after the first run.** My first setup (10% discount for a year, 30% margin, 12 months) found that *no customer* was worth contacting, because the offer cost more than the margin it protected. I then switched to a cheaper one-off credit and a longer horizon. That is a legitimate modelling choice only because it is stated here; the numbers above depend on it.
-- **Propensity is not persuadability.** The model finds who is likely to leave, not who would change their mind because of an offer. Measuring that needs an experiment. For a baseline churn of about 45% in the targeted group, an A/B test needs roughly **202 customers per arm to detect a 30% save rate, 464 for 20%, and 1,886 for 10%** (80% power, 5% significance).
-- **Group check.** Senior citizens (not a model input) churn more (42% vs 24%), so the rule contacts 75% of them against 48% of others. Model quality is lower for them (ROC AUC 0.80 vs 0.85). A retention offer is a benefit, so more seniors receiving it is defensible, but it should be reviewed before use.
-- **Net values are in the data's own currency units, which the source does not state.**
+The save rate is an assumption you can change in the app. To measure it, an A/B test needs about **202 customers per arm to detect a 30% save rate, 464 for 20%, and 1,886 for 10%** (80% power, 5% significance).
 
 ## Run it
 

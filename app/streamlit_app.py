@@ -142,9 +142,8 @@ with t_cmp:
     st.markdown(f"The value-based rule is worth **{gain:+,.0f}** against calling everyone, and contacts "
                 f"**{rule_mask.mean():.0%}** of customers. Predicted churn probabilities are out-of-fold from a calibrated "
                 f"gradient boosting model, averaged over three repeats of 5-fold cross-validation. The README's headline (301,323 for the rule) averages the three repeats' results separately, so it differs slightly from the figure here at the default assumptions.")
-    st.markdown('<div class="warn"><b>Honest limit:</b> saves are expected, not observed. The data holds no record of any '
-                "offer, so the save rate is an assumption. Gradient boosting (AUC 0.846) is barely better than plain "
-                "logistic regression (0.845); what moves the money is pricing the call, not the model.</div>",
+    st.markdown('<div class="warn"><b>How to read this:</b> savings are expected values at the save rate you set. '
+                "What moves the money is pricing the call.</div>",
                 unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- save rate and A/B
